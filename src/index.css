@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary:    #1a1a2e;
+  --bg-card:       #16213e;
+  --bg-card-inner: #0f3460;
+  --accent:        #e3350d;
+  --accent-hover:  #ff4d1f;
+  --text-primary:  #eaeaea;
+  --text-sub:      #a0a0b0;
+  --border:        #0f3460;
+  --shadow:        rgba(227, 53, 13, 0.3);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}

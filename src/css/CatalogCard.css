@@ -1,0 +1,99 @@
+.catalog-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  animation: cardPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.catalog-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 25px var(--shadow);
+}
+
+.catalog-card--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 20px var(--shadow);
+  background: var(--bg-card-inner);
+}
+
+.catalog-card--active .catalog-card__name {
+  color: var(--accent);
+}
+
+.catalog-card__active-dot {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: dotPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+@keyframes cardPop {
+  0%   { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.catalog-card__number {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.55rem;
+  color: var(--text-sub);
+  letter-spacing: 1px;
+  align-self: flex-end;
+}
+
+.catalog-card__sprite-wrapper {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.catalog-card__sprite {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  transition: transform 0.3s;
+}
+
+.catalog-card:hover .catalog-card__sprite {
+  transform: scale(1.15);
+}
+
+.catalog-card__name {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-transform: capitalize;
+  text-align: center;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+@media (max-width: 480px) {
+  .catalog-card__sprite-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+  .catalog-card__sprite {
+    width: 52px;
+    height: 52px;
+  }
+}
